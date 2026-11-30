@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Melanoma Research Alliance's published research awards, grant recipients, and Form 990 financials.">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Melanoma Research Alliance | Member Capital Footprint</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="workspace.css?v=19">
+  <script src="data.js?v=19" defer></script>
+  <script src="planner.js?v=19" defer></script>
+  <script src="dashboard.js?v=19" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="workspace-header">
+    <div class="workspace-shell workspace-topbar">
+      <a class="brand" href="#overview" aria-label="Funding dashboard overview">
+        <img class="brand-logo" src="assets/mra-logo-color.svg" alt="Melanoma Research Alliance">
+        <span class="workspace-title"><strong>Member Capital Footprint <b>2.0</b></strong><small>Melanoma Research Alliance · EIN 26-1636099 · FY2020–24 filings</small></span>
+      </a>
+      <div class="workspace-actions">
+        <span class="workspace-stat"><b id="header-capital"></b><small>MRA grant capital</small></span>
+        <span class="workspace-stat"><b id="header-recipients"></b><small>MRA U.S. grant rows</small></span>
+        <a class="button secondary" href="#overview">Home</a>
+        <a class="button secondary capital-action" href="#financials">Capital</a>
+        <button class="button secondary theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle light and dark theme">◐</button>
+      </div>
+    </div>
+    <div class="workspace-shell workspace-navigation">
+      <nav aria-label="Primary navigation">
+        <a href="#overview" data-view="overview" aria-current="page">Overview</a>
+        <a href="#financials" data-view="financials">Capital Dashboard</a>
+        <a href="#footprint" data-view="footprint">Footprint Map</a>
+        <a href="#members" data-view="members">Members</a>
+        <a href="#report" data-view="report">Member Report</a>
+        <a href="#recipients" data-view="recipients">Recipients</a>
+        <a href="#coinvestment" data-view="coinvestment">Co-Investment</a>
+        <a href="#awards" data-view="awards">Issue Areas</a>
+        <a href="#opportunity" data-view="opportunity">Opportunity Planner</a>
+        <a href="#sources" data-view="sources">Ledger &amp; Sources</a>
+      </nav>
+      <div class="navigation-actions">
+        <button class="button secondary" id="export-insights" type="button">Export insights PDF</button>
+        <a class="button primary" href="https://app.candid.org/profile/8815066/melanoma-research-alliance-26-1636099?activeTab=2" target="_blank" rel="noopener noreferrer">Candid profile <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="workspace-shell global-context" id="global-context" aria-label="Global context">
+      <p class="context-title"><span aria-hidden="true"></span>Global context</p>
+      <div class="context-fields">
+        <label class="context-field"><span id="year-label">Reporting year</span><select id="year"></select></label>
+        <div class="context-field context-identity"><span>Foundation</span><strong>Melanoma Research Alliance</strong></div>
+        <label class="context-field"><span>Research focus</span><select id="global-focus"></select></label>
+        <label class="context-field"><span>Geographic scope</span><select id="global-country"><option value="">All geographies</option><option value="us">United States</option><option value="international">International</option></select></label>
+        <label class="context-field"><span>State</span><select id="global-state"></select></label>
+        <label class="context-field"><span>City</span><select id="global-city"></select></label>
+      </div>
+      <div class="context-bottom"><p id="context-note"></p><button class="text-button" id="clear-context" type="button">Reset context</button></div>
+    </div>
+  </header>
+  <main class="shell main" id="main" tabindex="-1">
+    <noscript><p class="empty">Enable JavaScript to use the filters and explore the dashboard.</p></noscript>
+    <div id="overview" class="view">
+      <section class="workspace-intro" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Foundation overview</p>
+          <h1 id="hero-title">Melanoma Research Alliance</h1>
+          <p>Funding research to improve melanoma prevention, detection, and treatment.</p>
+        </div>
+        <a class="button primary" href="#opportunity">Open Opportunity Planner <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="overview-summary" aria-labelledby="summary-title">
+        <div class="overview-scope section-top"><div><h2 id="summary-title">Financial snapshot <span id="summary-year"></span></h2><p>Form 990 reports grant expenses and payments. Published research award announcements describe funding commitments.</p></div><a id="snapshot-source" class="text-link" target="_blank" rel="noopener noreferrer">View Form 990 <span aria-hidden="true">↗</span></a></div>
+        <div class="metrics" id="overview-metrics"></div>
+      </section>
+      <div class="analysis-grid">
+        <section class="panel" aria-labelledby="trend-title">
+          <div class="section-top"><div><h2 id="trend-title">Grant capital by year</h2><p>Domestic and foreign grants and assistance · Form 990 Part IX</p></div><a class="text-link" href="#financials">Full financials <span aria-hidden="true">→</span></a></div>
+          <div id="annual-trend"></div>
+        </section>
+        <section class="panel" aria-labelledby="mix-title">
+          <div class="section-top"><div><h2 id="mix-title">Grants by recipient</h2><p id="grant-mix-period"></p></div></div>
+          <div id="grant-mix"></div>
+          <a class="text-link mix-link" href="#footprint">Explore U.S. grant footprint <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+      <section class="impact" aria-labelledby="impact-title">
+        <div><h2 id="impact-title">Research impact since 2007</h2><p>Lifetime figures published by MRA.</p></div>
+        <dl><div><dt>Directly invested</dt><dd>$200M+</dd></div><div><dt>Research awards</dt><dd>500+</dd></div><div><dt>Institutions</dt><dd>160</dd></div><div><dt>Countries</dt><dd>19</dd></div></dl>
+        <a class="text-link" href="https://www.curemelanoma.org/research/research-overview" target="_blank" rel="noopener noreferrer">MRA research overview <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <div id="awards" class="view" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Research portfolio</p><h1>Issue Areas</h1><p>Research topics and projects from MRA’s published awards.</p></div><a id="award-source" class="button secondary" target="_blank" rel="noopener noreferrer">Award announcement <span aria-hidden="true">↗</span></a></div>
+      <div class="metrics" id="award-metrics"></div>
+      <div class="issue-layout">
+        <section class="panel" aria-labelledby="focus-title"><div class="section-top"><div><h2 id="focus-title">Research focus by published title</h2><p>Select a topic to filter the award directory. A title can match more than one topic.</p></div><button class="text-button" id="clear-issue" type="button">Clear topic</button></div><div class="topic-ranks" id="topic-buttons"></div></section>
+        <section class="panel" aria-labelledby="issue-detail-title"><div class="section-top"><div><h2 id="issue-detail-title">Award cohort</h2><p id="issue-detail-note"></p></div></div><div id="issue-trend"></div><a class="text-link pane-link" href="https://www.curemelanoma.org/research/priority-areas" target="_blank" rel="noopener noreferrer">MRA research priorities ↗</a></section>
+      </div>
+      <section class="panel data-panel" aria-labelledby="award-list-title">
+        <div class="section-top"><div><h2 id="award-list-title">Award directory</h2><p id="award-note"></p></div><button class="button secondary" id="export-awards" type="button">Download CSV</button></div>
+        <div class="filters"><label class="search-label">Search awards<input type="search" id="award-search" placeholder="Project, investigator, or institution"></label><label>Award type<select id="award-category"></select></label></div>
+        <p class="result-count" id="award-count" aria-live="polite"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Research award results"><table><thead><tr><th scope="col">Research project</th><th scope="col">Investigator / institution</th><th scope="col">Award type</th></tr></thead><tbody id="award-rows"></tbody></table></div>
+      </section>
+    </div>
+    <div id="footprint" class="view" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Form 990 · Schedule I and Schedule F</p><h1>Footprint Map</h1><p>Explore grants by recipient mailing address and international reporting region.</p></div><a id="footprint-source" class="button secondary" target="_blank" rel="noopener noreferrer">Open filing <span aria-hidden="true">↗</span></a></div>
+      <div class="metrics" id="footprint-metrics"></div>
+      <div class="footprint-grid" id="domestic-map-panel">
+        <section class="panel" aria-labelledby="state-map-title"><div class="section-top"><div><h2 id="state-map-title">Grant map by state</h2><p>Select a state to filter the recipient ledger.</p></div><button class="text-button" id="clear-state" type="button">Clear state</button></div><div class="tile-map" id="state-map" aria-label="U.S. states and D.C."></div><p class="map-key"><span></span> Higher named grant dollars <span class="map-gap"></span> <span></span> No named grants in filing</p></section>
+        <section class="panel" aria-labelledby="rank-title"><div class="section-top"><div><h2 id="rank-title">Top states</h2><p>By cash grants in the selected fiscal year</p></div></div><div id="state-rank" class="state-rank"></div></section>
+      </div>
+      <div id="footprint-ledger"></div>
+      <section class="panel data-panel" id="foreign-panel" aria-labelledby="foreign-title">
+        <div class="section-top"><div><h2 id="foreign-title">International grants by region</h2><p>Schedule F Part II · the filings disclose regions and leave recipient names blank.</p></div><div class="section-actions"><a id="foreign-source" class="text-link" target="_blank" rel="noopener noreferrer">Schedule F <span aria-hidden="true">↗</span></a><button class="button secondary" id="export-foreign" type="button">Download CSV</button></div></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="International grant regions"><table><thead><tr><th scope="col">Region</th><th scope="col" class="numeric">Schedule F rows</th><th scope="col" class="numeric">Grant amount</th></tr></thead><tbody id="foreign-rows"></tbody></table></div>
+      </section>
+    </div>
+    <div id="recipients" class="view" hidden>
+      <div class="view-heading compact-heading"><div><h1>Search what MRA has funded</h1><p>Explore named U.S. recipients and the grant amounts and purposes reported on Form 990.</p></div><a class="button secondary" href="#footprint">Footprint Map →</a></div>
+      <p class="panel" id="recipient-international" hidden>Schedule F reports international grant amounts by region and leaves recipient names blank. <a class="text-link" href="#footprint">View international grant regions →</a></p>
+      <div id="recipients-ledger">
+      <section class="panel data-panel" id="recipient-panel" aria-labelledby="recipient-title">
+        <div class="section-top"><div><h2 id="recipient-title">Recipient ledger</h2><p id="recipient-note"></p></div><button class="button secondary" id="export-recipients" type="button">Download CSV</button></div>
+        <div class="filters recipient-filters"><label class="search-label">Search recipients<input type="search" id="recipient-search" placeholder="Organization, city, EIN, or purpose"></label><div class="recipient-filter-row"><label>State or district<select id="recipient-state"></select></label><label>Sort recipients<select id="recipient-sort"><option value="capital">Highest cash grant</option><option value="name">Recipient name</option><option value="place">Mailing city</option></select></label><button class="text-button" id="reset-recipient-filters" type="button">Reset search filters</button></div></div>
+        <p class="result-count" id="recipient-count" aria-live="polite"></p>
+        <div id="recipient-cards" class="recipient-cards"></div>
+        <div id="recipient-table" class="table-wrap" tabindex="0" role="region" aria-label="Grant recipient results"><table><thead><tr><th scope="col">Recipient</th><th scope="col">Mailing location</th><th scope="col">Filing purpose</th><th scope="col" class="numeric">Cash grant</th></tr></thead><tbody id="recipient-rows"></tbody></table></div>
+      </section>
+      </div>
+    </div>
+    <div id="financials" class="view" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Public tax filings</p><h1>Capital Dashboard</h1><p>Annual revenue, spending, investment assets, and grants from the foundation’s Form 990s.</p></div><button class="button secondary" id="export-financials" type="button">Download CSV</button></div>
+      <div class="metrics" id="financial-metrics"></div>
+      <section class="panel data-panel" aria-labelledby="financial-table-title">
+        <div class="section-top"><div><h2 id="financial-table-title">Financial history</h2><p>Calendar fiscal years · USD</p></div></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Annual Form 990 figures"><table><thead><tr id="financial-years"></tr></thead><tbody id="financial-rows"></tbody></table></div>
+      </section>
+      <section class="panel data-panel" aria-labelledby="audit-title" id="audit-section" hidden>
+        <div class="section-top"><div><h2 id="audit-title"></h2><p>Audited financial statements · USD</p></div><a id="audit-source" class="text-link" target="_blank" rel="noopener noreferrer">View audit <span aria-hidden="true">↗</span></a></div>
+        <div class="metrics" id="audit-metrics"></div>
+      </section>
+    </div>
+    <div id="members" class="view" hidden>
+      <div class="member-grid">
+        <aside class="member-list"><p class="eyebrow">Foundation in view</p><button class="member-pick" id="profile-rail" type="button" aria-controls="foundation-detail" aria-expanded="false"><span><i></i>Melanoma Research Alliance</span><b id="member-rail-capital"></b><span class="rank-track"><i class="rank-fill" style="--width:100%"></i></span></button><div class="member-rail-groups" aria-label="Directory groups"><p class="eyebrow">Directory groups</p><button type="button" data-member-group="all" aria-pressed="true"><span>All profiles</span><b id="member-count-all"></b></button><button type="button" data-member-group="program" aria-pressed="false"><span>Research funding programs</span><b id="member-count-program"></b></button><button type="button" data-member-group="history" aria-pressed="false"><span>Past funders and supporters</span><b id="member-count-history"></b></button></div></aside>
+        <section class="panel member-detail" aria-labelledby="members-title">
+          <div class="section-top"><div><h1 id="members-title">Funder directory</h1><p>Select an organization to see its programs, funding history, and sources.</p></div><button class="text-button" id="close-profile" type="button" hidden>Back to directory</button></div>
+          <div id="member-summary">
+            <div class="filters member-search"><label class="search-label">Find an organization<input id="member-search" type="search" placeholder="Organization, grant program, or research area"></label><label>Organization type<select id="member-type"></select></label></div>
+            <p class="result-count" id="members-caption" aria-live="polite"></p>
+            <div class="member-card-grid"><button class="member-profile-tile" id="open-profile" type="button" aria-controls="foundation-detail" aria-expanded="false"><strong><i></i>Melanoma Research Alliance</strong><span><span><b id="member-tile-capital"></b><small>FY grant capital</small></span><span><b id="member-tile-grants"></b><small>Named U.S. rows</small></span></span><span class="rank-track"><i class="rank-fill" style="--width:100%"></i></span><small>Open foundation profile →</small></button><div id="member-directory-cards"></div></div>
+          </div>
+          <div id="foundation-detail" hidden>
+            <div class="section-top"><div><h2 id="foundation-name">Melanoma Research Alliance Foundation</h2><p>501(c)(3) public charity · Washington, DC · Founded 2007</p></div><a class="button secondary" href="https://www.curemelanoma.org/" target="_blank" rel="noopener noreferrer">Official website ↗</a></div>
+            <div class="member-media"><div><p>MRA funds research to accelerate treatments and cures, improve detection, and prevent more melanomas.</p><dl class="member-facts"><dt>EIN</dt><dd>26-1636099</dd><dt>Headquarters</dt><dd>730 15th Street NW, Washington, DC 20005</dd></dl><div class="section-actions"><a class="text-link" href="#report">Member Report →</a><a class="text-link" id="member-source" target="_blank" rel="noopener noreferrer">Open filing ↗</a></div></div><figure><img src="assets/melanoma-micrograph.webp" alt="Fluorescence microscopy image of melanoma cells"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Metastatic_Melanoma_Cells_Nci-vol-9872-300.jpg" target="_blank" rel="noopener noreferrer">Julio C. Valencia / NCI ↗</a></figcaption></figure></div>
+            <div class="metrics member-detail-metrics" id="member-detail-metrics"></div>
+            <div class="member-profile-evidence"><section class="member-coverage"><h2>Grant capital across filings</h2><p>Domestic and foreign grants reported in Part IX.</p><div id="member-years"></div><a class="text-link pane-link" href="#sources">Open filing coverage →</a></section><div id="foundation-programs"></div></div>
+          </div>
+          <div id="partner-member-detail" hidden></div>
+        </section>
+      </div>
+    </div>
+    <div id="report" class="view" hidden>
+      <div class="panel report-toolbar"><h1>Member Report</h1><span>Melanoma Research Alliance</span><label><span class="sr-only">Report year</span><select id="report-year"></select></label><a class="text-link" id="report-source" target="_blank" rel="noopener noreferrer">Open Form 990 ↗</a><button class="button report-print" id="print-report" type="button">Print / Save Report</button></div>
+      <p class="report-scope" id="report-scope"></p>
+      <div class="metrics" id="report-metrics"></div>
+      <div class="report-insights"><section class="panel"><h2>Key takeaways</h2><ul class="report-takeaways" id="report-takeaways"></ul></section><section class="panel"><h2>Research award type mix</h2><p id="report-awards"></p><div id="report-mix"></div><a class="text-link pane-link" href="#awards">Explore Issue Areas →</a></section></div>
+      <div class="report-three"><section class="panel"><h2>Top recipient cities</h2><p>Cash grants by reported mailing address</p><div id="report-recipients"></div></section><section class="panel"><h2>Grant capital by year</h2><p>Domestic and foreign grants in the filed returns</p><div id="report-history"></div></section><section class="panel"><h2>Documented co-funders</h2><p>Organizations with published research collaboration evidence</p><div id="report-partners"></div><a href="#coinvestment" class="text-link pane-link">Review Co-Investment →</a></section></div>
+    </div>
+    <div id="coinvestment" class="view" hidden>
+      <div class="panel coinvestment-intro"><div><p class="eyebrow">Funding relationships</p><h1>Co-Investment</h1><p>Explore organizations that have co-funded research or supported MRA programs.</p></div><a class="button primary" href="#opportunity">Find a funder →</a></div>
+      <div class="metrics" id="partner-metrics"></div>
+      <div class="partner-workspace"><section class="panel" aria-labelledby="partner-title"><div class="section-top"><div><h2 id="partner-title">Partner directory</h2><p>Filter relationships, then open an organization’s evidence.</p></div></div><div class="filters partner-filters"><label>Find a partner<input id="partner-search" type="search" placeholder="Organization or research topic"></label><label>Relationship<select id="partner-type"></select></label></div><p class="result-count" id="partner-count" aria-live="polite"></p><div id="partner-grid" class="partner-list"></div></section><aside class="panel partner-detail" id="partner-detail" aria-label="Selected partner evidence"></aside></div>
+    </div>
+    <div id="opportunity" class="view opportunity-tab" hidden>
+      <div class="opp-planner-header">
+        <div><p class="eyebrow">Melanoma Research Alliance decision support</p><h1>Project Opportunity Planner</h1><p>Find grant funders by cancer type and compare potential melanoma research partners.</p></div>
+        <div class="opp-planner-actions"><button class="button secondary" id="copy-plan" type="button">Copy plan link</button><span class="opp-source-badge"><b>Sources checked November 30, 2026</b><small>Impala · Candid · official grant programs</small></span></div>
+      </div>
+      <section class="panel opp-control-panel" aria-labelledby="scenario-title">
+        <div class="section-top"><div><p class="eyebrow">Scenario setup</p><h2 id="scenario-title">Define the project</h2></div><p>Choose a focus and budget to see why each candidate ranks.</p></div>
+        <div class="opp-control-grid plan-primary-fields">
+          <div class="opp-control-field opp-budget-field"><div class="opp-budget-label"><label for="project-budget"><b>1</b> Project budget</label><output id="project-budget-label" for="project-budget project-budget-value">$500,000</output></div><div class="opp-inline"><input id="project-budget" type="range" min="1000" max="5000000" step="1000" value="500000"><label class="opp-number"><span aria-hidden="true">$</span><input id="project-budget-value" type="number" min="1000" max="5000000" step="1" value="500000" aria-label="Project budget in US dollars"></label></div><p>$1,000–$5 million USD</p></div>
+          <div class="opp-control-field"><label id="plan-mode-label" for="plan-mode"><b>2</b> Decision mode</label><div class="plan-mode-buttons" role="group" aria-labelledby="plan-mode-label"><button type="button" data-plan-mode="balanced" aria-pressed="true">Balanced</button><button type="button" data-plan-mode="focus" aria-pressed="false">Research fit first</button><button type="button" data-plan-mode="readiness" aria-pressed="false">Readiness first</button></div><select id="plan-mode" hidden><option value="balanced">Balanced</option><option value="focus">Research fit first</option><option value="readiness">Funding readiness first</option></select></div>
+          <div class="opp-control-field"><label for="plan-focus"><b>3</b> Research focus</label><select id="plan-focus"></select></div>
+          <div class="opp-control-field"><label for="plan-type"><b>4</b> Find a match</label><select id="plan-type"><option value="both">Funders and grantees</option><option value="funder">Funders</option><option value="grantee">Grantees</option></select></div>
+          <div class="opp-control-field"><label for="plan-disease"><b>5</b> Cancer type</label><select id="plan-disease"></select></div>
+        </div>
+        <details class="plan-advanced" id="plan-advanced"><summary>Advanced filters <span id="advanced-filter-count"></span></summary>
+          <div class="opp-control-grid">
+            <div class="opp-control-field" data-funder-filter><label for="plan-stage">Funder research stage</label><select id="plan-stage"><option value="">Any stage</option><option value="discovery">Discovery</option><option value="preclinical">Preclinical</option><option value="clinical">Clinical</option></select></div>
+            <div class="opp-control-field" data-funder-filter><label for="plan-applicant">Funder applicant type</label><select id="plan-applicant"><option value="">Any applicant</option><option value="academic">University / medical center</option><option value="nonprofit">Nonprofit organization</option><option value="industry">Industry / small business</option><option value="investigator">Individual investigator</option></select></div>
+            <div class="opp-control-field" data-grantee-filter><label for="plan-location">Grantee location</label><select id="plan-location"></select><p>Global Context can narrow to a city.</p></div>
+            <div class="opp-control-field" data-funder-filter><label for="plan-evidence">Funder evidence</label><select id="plan-evidence"><option value="all">All documented programs</option><option value="current">Verified open calls only</option></select></div>
+            <div class="opp-control-field" data-funder-filter><label for="plan-funder-type">Funder type</label><select id="plan-funder-type"></select></div>
+            <div class="opp-control-field" data-funder-filter><label for="plan-funder-scope">Program scope</label><select id="plan-funder-scope"><option value="all">Include broader cancer programs</option><option value="specific">Skin cancer and melanoma programs only</option></select></div>
+          </div>
+        </details>
+        <div class="opp-score-filter"><div><label for="plan-minimum"><b>6</b> Minimum opportunity score</label><p>Filter both ranked lists.</p></div><input id="plan-minimum" type="range" min="0" max="100" step="1" value="0"><output id="plan-minimum-label" for="plan-minimum">0 / 100</output></div>
+      </section>
+      <div class="plan-org-filter" id="plan-org-filter" hidden><span id="plan-org-filter-name"></span><button type="button" class="text-button" id="clear-plan-organization">Show all funders</button></div>
+      <p class="plan-status" id="plan-status" aria-live="polite"></p>
+      <div id="plan-recommendation"></div>
+      <div class="opp-results" id="plan-results"></div>
+      <section class="panel data-panel" aria-labelledby="funder-research-title">
+        <div class="section-top"><div><h2 id="funder-research-title">Funder research and past grants</h2><p>Use earlier grants to research potential relationships. Application status comes from each funder’s official program.</p></div><div class="section-actions"><a class="text-link" href="https://impala.digital/public/profiles/26-1636099/overview" target="_blank" rel="noopener noreferrer">MRA on Impala ↗</a><a class="text-link" href="https://app.candid.org/profile/8815066/melanoma-research-alliance-26-1636099?activeTab=2" target="_blank" rel="noopener noreferrer">MRA on Candid ↗</a></div></div>
+        <details id="funder-history"><summary>Documented past funding</summary><div id="funder-history-data"></div></details>
+        <details id="funder-profiles"><summary>Impala and Candid profile checks</summary><p>Public profiles were checked where accessible. Candid’s detailed Grants records and Impala’s full prospecting features require access. Application dates and eligibility use official program pages.</p><div id="funder-profile-data"></div></details>
+      </section>
+      <details class="panel data-panel" id="plan-method"><summary>Score calculation and evidence</summary><p id="plan-method-text"></p><p>Scores help prioritize outreach. Confirm program eligibility and application dates with the funder. U.S. mailing locations come from filings. Verified international affiliations come from award announcements and institution sources. Schedule F payments are anonymous. Historical cash grants may cover more than one project.</p></details>
+    </div>
+    <div id="sources" class="view" hidden>
+      <div class="view-heading compact-heading"><div><h1>Ledger &amp; Sources</h1><p>Financial coverage and original records for Melanoma Research Alliance Foundation, EIN 26-1636099.</p></div><div class="section-actions"><button class="button secondary" type="button" id="export-ledger">Download Ledger CSV</button><button class="button secondary" type="button" id="print">Print / Save PDF</button></div></div>
+      <section class="panel coverage-ledger" aria-labelledby="coverage-title"><div class="section-top"><div><h2 id="coverage-title">Filing coverage and reconciliation</h2><p>Named U.S. and regional international grant records compared with each return’s Part IX totals.</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="Filing coverage and reconciliation"><table><thead><tr><th scope="col">Filing</th><th class="numeric" scope="col">U.S. rows</th><th class="numeric" scope="col">U.S. cash grants</th><th class="numeric" scope="col">Foreign grants</th><th class="numeric" scope="col">Total grants</th><th scope="col">Reconciliation</th></tr></thead><tbody id="coverage-rows"></tbody></table></div></section>
+      <div class="analysis-grid sources-grid">
+        <section class="panel" aria-labelledby="source-list-title"><h2 id="source-list-title">Primary records</h2><div class="source-tabs" role="group" aria-label="Source category"><button class="button secondary" type="button" data-source="filings" aria-pressed="true">Filings &amp; audit</button><button class="button secondary" type="button" data-source="awards" aria-pressed="false">Award announcements</button><button class="button secondary" type="button" data-source="programs" aria-pressed="false">Funding calls</button><button class="button secondary" type="button" data-source="profile" aria-pressed="false">Organization</button></div><div id="filing-links"></div></section>
+        <section class="panel" aria-labelledby="methods-title"><h2 id="methods-title">How to read the data</h2><dl class="methods">
+          <dt>Research awards</dt><dd>MRA’s announcements provide the named projects and investigators shown here. The funding figures describe the full announcement and may include related investments or partnerships.</dd>
+          <dt>Candid profile</dt><dd>Candid identifies the foundation. Its grant records require a subscription, so this dashboard uses the foundation’s public filings and announcements.</dd>
+          <dt>Grant totals</dt><dd>Form 990 Part IX reports domestic and foreign grants and assistance. These figures are reported separately from commitments in the award announcements.</dd>
+          <dt>Grant footprint</dt><dd>Schedule I Part II discloses named U.S. organizations above the filing threshold. Geography uses the mailing address in the filing. A recipient may conduct research in other locations.</dd>
+          <dt>International grants</dt><dd>Schedule F Part II reports regions and amounts. The filings leave the names of foreign grant recipients blank.</dd>
+          <dt>Balance sheet</dt><dd>Assets, liabilities, and net assets are fiscal year-end amounts reported on Form 990.</dd>
+          <dt>Lifetime figures</dt><dd>Direct investment, awards, institutions, and countries are the cumulative figures stated in MRA’s research overview.</dd>
+        </dl></section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Melanoma Research Alliance Foundation · EIN 26-1636099</span><span>Independent dashboard based on public records</span><button class="text-button" id="footer-print" type="button">Print / Save PDF</button></footer>
+</body>
+</html>
